@@ -1,0 +1,758 @@
+{
+  "rates_to_pln": {
+    "PLN": 1,
+    "EUR": 4.25,
+    "GBP": 5.0,
+    "USD": 4.0
+  },
+  "min_price_pln": 40,
+  "max_price_pln": 200,
+  "max_alerts_per_run": 12,
+  "max_general_per_run": 4,
+  "resend_days": 10,
+  "sale_fee_pct": 0.03,
+  "sale_cost_pln": 3,
+  "shop_min_pct": 30,
+  "shop_drop": 0.3,
+  "shop_max_pages": 4,
+  "error_keywords": [
+    "błąd cenowy",
+    "blad cenowy",
+    "błąd w cenie",
+    "preisfehler",
+    "pricing error",
+    "price error",
+    "price mistake"
+  ],
+  "category": "elektronika",
+  "ship_pln": {
+    "PL": 12,
+    "EU": 30
+  },
+  "thresholds": {
+    "min_profit_pln": 40,
+    "min_roi": 0.25,
+    "loud_profit_pln": 100,
+    "nocomp_min_discount": 0.5
+  },
+  "comps": {
+    "max_lookups_per_run": 30,
+    "light_lookups": 12,
+    "cache_hours": 36,
+    "min_new": 3,
+    "min_any": 4,
+    "percentile": 0.4,
+    "haircut": 0.92,
+    "used_factor": 0.8,
+    "low_cut": 0.4,
+    "high_cut": 2.5,
+    "exclude": [
+      "replika",
+      "replica",
+      "kopia",
+      "podrobk",
+      "1:1",
+      "zamiennik",
+      "kupie",
+      "kupię",
+      "szukam",
+      "zamienie",
+      "zamiana",
+      "uszkodz",
+      "na czesci",
+      "nie dziala",
+      "zepsut",
+      "atrapa",
+      "puste pudelko",
+      "samo pudelko",
+      "pudelko po"
+    ]
+  },
+  "elektronika": {
+    "exclude_deal": [
+      "etui",
+      "case ",
+      "pokrowiec",
+      "futeral",
+      "kabel",
+      "przewod",
+      "ladowark",
+      "zasilacz",
+      "folia ochronn",
+      "szklo hart",
+      "pasek",
+      "paski",
+      "nakladk",
+      "gumki",
+      "koncowki",
+      "wkladki",
+      "uchwyt",
+      "podstawk",
+      "stacja dokuj",
+      "skin",
+      "naklejk",
+      "zamiennik",
+      "odnowion",
+      "refurb",
+      "renewed",
+      "powystawow",
+      "uzywan",
+      "b-stock",
+      "generaluberholt",
+      "zestaw naprawczy",
+      "czesci",
+      "bateria do",
+      "akumulator do",
+      "pilot do"
+    ],
+    "exclude_comps": [
+      "etui",
+      "case ",
+      "pokrowiec",
+      "futeral",
+      "kabel",
+      "przewod",
+      "ladowark",
+      "zasilacz",
+      "folia ochronn",
+      "szklo hart",
+      "pasek",
+      "paski",
+      "nakladk",
+      "gumki",
+      "koncowki",
+      "wkladki",
+      "uchwyt",
+      "podstawk",
+      "stacja dokuj",
+      "skin",
+      "naklejk",
+      "zamiennik",
+      "odnowion",
+      "refurb",
+      "renewed",
+      "powystawow",
+      "uzywan",
+      "b-stock",
+      "generaluberholt",
+      "lewa sluchawka",
+      "prawa sluchawka",
+      "lewy",
+      "prawy",
+      "sama sluchawka",
+      "samo etui",
+      "bez etui",
+      "bez pudelka"
+    ],
+    "brands": [
+      "jbl",
+      "sony",
+      "samsung",
+      "xiaomi",
+      "apple",
+      "logitech",
+      "razer",
+      "soundcore",
+      "anker",
+      "huawei",
+      "amazfit",
+      "hyperx",
+      "steelseries",
+      "nintendo",
+      "playstation",
+      "xbox",
+      "garmin",
+      "marshall",
+      "bose",
+      "sennheiser",
+      "dualsense",
+      "8bitdo"
+    ]
+  },
+  "feeds": [
+    {
+      "name": "Pepper nowe",
+      "url": "https://www.pepper.pl/rss/nowe"
+    },
+    {
+      "name": "Pepper błąd cenowy",
+      "urls": [
+        "https://www.pepper.pl/rss/tag/blad-cenowy",
+        "https://www.pepper.pl/rss/szukaj?q=b%C5%82%C4%85d+cenowy",
+        "https://www.pepper.pl/rss/search?q=b%C5%82%C4%85d+cenowy"
+      ]
+    },
+    {
+      "name": "Pepper „jbl”",
+      "full_only": true,
+      "urls": [
+        "https://www.pepper.pl/rss/szukaj?q=jbl",
+        "https://www.pepper.pl/rss/search?q=jbl"
+      ]
+    },
+    {
+      "name": "Pepper „sony sluchawki”",
+      "full_only": true,
+      "urls": [
+        "https://www.pepper.pl/rss/szukaj?q=sony+sluchawki",
+        "https://www.pepper.pl/rss/search?q=sony+sluchawki"
+      ]
+    },
+    {
+      "name": "Pepper „dualsense”",
+      "full_only": true,
+      "urls": [
+        "https://www.pepper.pl/rss/szukaj?q=dualsense",
+        "https://www.pepper.pl/rss/search?q=dualsense"
+      ]
+    },
+    {
+      "name": "Pepper „logitech”",
+      "full_only": true,
+      "urls": [
+        "https://www.pepper.pl/rss/szukaj?q=logitech",
+        "https://www.pepper.pl/rss/search?q=logitech"
+      ]
+    },
+    {
+      "name": "Pepper „xiaomi”",
+      "full_only": true,
+      "urls": [
+        "https://www.pepper.pl/rss/szukaj?q=xiaomi",
+        "https://www.pepper.pl/rss/search?q=xiaomi"
+      ]
+    },
+    {
+      "name": "Pepper „soundcore”",
+      "full_only": true,
+      "urls": [
+        "https://www.pepper.pl/rss/szukaj?q=soundcore",
+        "https://www.pepper.pl/rss/search?q=soundcore"
+      ]
+    },
+    {
+      "name": "Pepper „razer”",
+      "full_only": true,
+      "urls": [
+        "https://www.pepper.pl/rss/szukaj?q=razer",
+        "https://www.pepper.pl/rss/search?q=razer"
+      ]
+    },
+    {
+      "name": "Pepper „galaxy buds”",
+      "full_only": true,
+      "urls": [
+        "https://www.pepper.pl/rss/szukaj?q=galaxy+buds",
+        "https://www.pepper.pl/rss/search?q=galaxy+buds"
+      ]
+    },
+    {
+      "name": "mydealz nowe",
+      "currency": "EUR",
+      "region": "EU",
+      "url": "https://www.mydealz.de/rss/new"
+    }
+  ],
+  "catalog": [
+    {
+      "name": "JBL Go 3",
+      "must": [
+        "jbl",
+        "go3"
+      ]
+    },
+    {
+      "name": "JBL Go 4",
+      "must": [
+        "jbl",
+        "go4"
+      ]
+    },
+    {
+      "name": "JBL Clip 4",
+      "must": [
+        "jbl",
+        "clip4"
+      ]
+    },
+    {
+      "name": "JBL Clip 5",
+      "must": [
+        "jbl",
+        "clip5"
+      ]
+    },
+    {
+      "name": "JBL Flip 5",
+      "must": [
+        "jbl",
+        "flip5"
+      ]
+    },
+    {
+      "name": "JBL Flip 6",
+      "must": [
+        "jbl",
+        "flip6"
+      ]
+    },
+    {
+      "name": "JBL Flip 7",
+      "must": [
+        "jbl",
+        "flip7"
+      ]
+    },
+    {
+      "name": "JBL Charge 5",
+      "must": [
+        "jbl",
+        "charge5"
+      ]
+    },
+    {
+      "name": "JBL Charge 6",
+      "must": [
+        "jbl",
+        "charge6"
+      ]
+    },
+    {
+      "name": "JBL Tune 520BT",
+      "must": [
+        "jbl",
+        "tune520"
+      ]
+    },
+    {
+      "name": "JBL Tune 720BT",
+      "must": [
+        "jbl",
+        "tune720"
+      ]
+    },
+    {
+      "name": "JBL Tune 770NC",
+      "must": [
+        "jbl",
+        "tune770"
+      ]
+    },
+    {
+      "name": "JBL Tune Beam",
+      "must": [
+        "jbl",
+        "tunebeam"
+      ]
+    },
+    {
+      "name": "JBL Tune Flex",
+      "must": [
+        "jbl",
+        "tuneflex"
+      ]
+    },
+    {
+      "name": "JBL Wave Beam",
+      "must": [
+        "jbl",
+        "wavebeam"
+      ]
+    },
+    {
+      "name": "Sony WH-CH520",
+      "must": [
+        "whch520"
+      ]
+    },
+    {
+      "name": "Sony WH-CH720N",
+      "must": [
+        "whch720"
+      ]
+    },
+    {
+      "name": "Sony WF-C510",
+      "must": [
+        "wfc510"
+      ]
+    },
+    {
+      "name": "Sony WF-C700N",
+      "must": [
+        "wfc700"
+      ]
+    },
+    {
+      "name": "Sony ULT Field 1",
+      "must": [
+        "ultfield1"
+      ]
+    },
+    {
+      "name": "Sony SRS-XB100",
+      "must": [
+        "xb100"
+      ],
+      "query": "sony xb100"
+    },
+    {
+      "name": "Soundcore Liberty 4 NC",
+      "must": [
+        "liberty4nc"
+      ],
+      "query": "soundcore liberty 4 nc"
+    },
+    {
+      "name": "Soundcore Space Q45",
+      "must": [
+        "spaceq45"
+      ],
+      "query": "soundcore space q45"
+    },
+    {
+      "name": "Soundcore Life Q30",
+      "must": [
+        "lifeq30"
+      ],
+      "query": "soundcore q30"
+    },
+    {
+      "name": "Soundcore Life Q35",
+      "must": [
+        "lifeq35"
+      ],
+      "query": "soundcore q35"
+    },
+    {
+      "name": "Soundcore Motion 300",
+      "must": [
+        "motion300"
+      ],
+      "query": "soundcore motion 300"
+    },
+    {
+      "name": "Soundcore P40i",
+      "must": [
+        "soundcore",
+        "p40i"
+      ]
+    },
+    {
+      "name": "Soundcore Space One",
+      "must": [
+        "soundcore",
+        "spaceone"
+      ],
+      "exclude": [
+        "pro"
+      ]
+    },
+    {
+      "name": "Samsung Galaxy Buds FE",
+      "must": [
+        "budsfe"
+      ],
+      "query": "galaxy buds fe"
+    },
+    {
+      "name": "Samsung Galaxy Buds3",
+      "must": [
+        "galaxy",
+        "buds3"
+      ],
+      "query": "galaxy buds3",
+      "exclude": [
+        "pro"
+      ]
+    },
+    {
+      "name": "Samsung Galaxy Fit3",
+      "must": [
+        "galaxyfit3"
+      ],
+      "query": "galaxy fit3"
+    },
+    {
+      "name": "Xiaomi Smart Band 8",
+      "must": [
+        "xiaomi|miband",
+        "band8"
+      ],
+      "query": "xiaomi smart band 8",
+      "exclude": [
+        "pro",
+        "active"
+      ]
+    },
+    {
+      "name": "Xiaomi Smart Band 9",
+      "must": [
+        "xiaomi|miband",
+        "band9"
+      ],
+      "query": "xiaomi smart band 9",
+      "exclude": [
+        "pro",
+        "active"
+      ]
+    },
+    {
+      "name": "Xiaomi Smart Band 9 Pro",
+      "must": [
+        "xiaomi|miband",
+        "band9pro"
+      ],
+      "query": "xiaomi smart band 9 pro"
+    },
+    {
+      "name": "Xiaomi Redmi Buds 6",
+      "must": [
+        "redmibuds6"
+      ],
+      "query": "redmi buds 6",
+      "exclude": [
+        "pro",
+        "lite",
+        "active",
+        "play"
+      ]
+    },
+    {
+      "name": "Huawei Band 9",
+      "must": [
+        "huawei",
+        "band9"
+      ],
+      "exclude": [
+        "pro"
+      ]
+    },
+    {
+      "name": "Huawei Watch Fit 3",
+      "must": [
+        "huawei",
+        "watchfit3"
+      ]
+    },
+    {
+      "name": "Amazfit Bip 5",
+      "must": [
+        "amazfit",
+        "bip5"
+      ],
+      "exclude": [
+        "unity"
+      ]
+    },
+    {
+      "name": "Amazfit Bip 6",
+      "must": [
+        "amazfit",
+        "bip6"
+      ]
+    },
+    {
+      "name": "Amazfit Active 2",
+      "must": [
+        "amazfit",
+        "active2"
+      ]
+    },
+    {
+      "name": "Apple AirTag",
+      "must": [
+        "airtag"
+      ],
+      "query": "airtag",
+      "exclude": [
+        "4",
+        "4szt",
+        "4pack",
+        "pack",
+        "zestaw"
+      ],
+      "note": "Na OLX schodzą szybko; sprzedawaj w oryginalnym opakowaniu"
+    },
+    {
+      "name": "Logitech G305",
+      "must": [
+        "logitech|lightspeed",
+        "g305"
+      ],
+      "query": "logitech g305"
+    },
+    {
+      "name": "Logitech G502 Hero",
+      "must": [
+        "g502",
+        "hero"
+      ],
+      "query": "logitech g502 hero"
+    },
+    {
+      "name": "Logitech G502 X",
+      "must": [
+        "g502x"
+      ],
+      "query": "logitech g502 x",
+      "exclude": [
+        "plus"
+      ]
+    },
+    {
+      "name": "Logitech G435",
+      "must": [
+        "g435"
+      ],
+      "query": "logitech g435"
+    },
+    {
+      "name": "Razer BlackShark V2 X",
+      "must": [
+        "blacksharkv2x"
+      ],
+      "query": "razer blackshark v2 x"
+    },
+    {
+      "name": "Razer Viper Mini",
+      "must": [
+        "vipermini"
+      ],
+      "query": "razer viper mini",
+      "exclude": [
+        "signature"
+      ]
+    },
+    {
+      "name": "Razer Basilisk V3",
+      "must": [
+        "basiliskv3"
+      ],
+      "query": "razer basilisk v3",
+      "exclude": [
+        "pro",
+        "x",
+        "35k"
+      ]
+    },
+    {
+      "name": "HyperX Cloud II",
+      "must": [
+        "hyperx",
+        "cloudii"
+      ],
+      "query": "hyperx cloud ii",
+      "exclude": [
+        "core"
+      ]
+    },
+    {
+      "name": "HyperX Cloud III",
+      "must": [
+        "hyperx",
+        "cloudiii"
+      ],
+      "query": "hyperx cloud iii"
+    },
+    {
+      "name": "HyperX Cloud Stinger 2",
+      "must": [
+        "cloudstinger2"
+      ],
+      "query": "hyperx stinger 2"
+    },
+    {
+      "name": "SteelSeries Arctis Nova 1",
+      "must": [
+        "arctisnova1"
+      ],
+      "query": "arctis nova 1"
+    },
+    {
+      "name": "Pad DualSense (PS5)",
+      "must": [
+        "dualsense"
+      ],
+      "query": "dualsense",
+      "exclude": [
+        "edge",
+        "grip",
+        "stacja"
+      ]
+    },
+    {
+      "name": "Pad Xbox Wireless Controller",
+      "must": [
+        "xbox",
+        "kontroler|controller|pad"
+      ],
+      "query": "pad xbox series",
+      "exclude": [
+        "elite",
+        "adaptive",
+        "one s",
+        "360"
+      ]
+    },
+    {
+      "name": "Nintendo Switch Pro Controller",
+      "must": [
+        "switch",
+        "procontroller|prokontroler|kontrolerpro|padpro"
+      ],
+      "query": "switch pro controller"
+    },
+    {
+      "name": "8BitDo Ultimate",
+      "must": [
+        "8bitdo",
+        "ultimate"
+      ],
+      "query": "8bitdo ultimate"
+    },
+    {
+      "name": "Fire TV Stick 4K",
+      "must": [
+        "firetvstick4k"
+      ],
+      "query": "fire tv stick 4k",
+      "exclude": [
+        "max"
+      ]
+    },
+    {
+      "name": "Fire TV Stick 4K Max",
+      "must": [
+        "firetvstick4kmax"
+      ],
+      "query": "fire tv stick 4k max"
+    },
+    {
+      "name": "Google TV Streamer",
+      "must": [
+        "googletvstreamer"
+      ],
+      "query": "google tv streamer"
+    },
+    {
+      "name": "Chromecast z Google TV",
+      "must": [
+        "chromecast"
+      ],
+      "query": "chromecast google tv",
+      "exclude": [
+        "audio",
+        "ultra"
+      ]
+    },
+    {
+      "name": "Xiaomi TV Box S",
+      "must": [
+        "xiaomi|mi",
+        "tvboxs"
+      ],
+      "query": "xiaomi tv box s"
+    }
+  ]
+}
