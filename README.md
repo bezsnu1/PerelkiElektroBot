@@ -15,20 +15,18 @@ Skaner okazji na małą elektronikę (słuchawki, głośniki, pady, opaski, mysz
 4. **Run workflow → tryb: test_telegram** – powinna przyjść wiadomość testowa.
 5. **Run workflow → tryb: skan** (albo poczekaj na harmonogram). Od teraz działa samo.
 
-## Wycena z OLX/Vinted – skan z Twojego komputera (zalecane)
-OLX i Vinted blokują serwery GitHuba (adresy centrów danych), więc na `ubuntu-latest` alerty przychodzą jako 🧪 *bez wyceny*.
-Z domowego łącza działają normalnie. GitHub pozwala uruchamiać workflow na własnym komputerze (*self-hosted runner*, za darmo):
+## Wycena przez AI z wyszukiwarką Google (WAŻNE – dodaj darmowy klucz)
+OLX i Vinted blokują serwery GitHuba, więc bezpośrednie sprawdzanie ich cen stamtąd nie działa. Wyszukiwarka Google działa.
+Skaner pyta wtedy **Gemini z wyszukiwarką Google**: „ile realnie kosztuje NOWY egzemplarz tego produktu – najtańszy sklep,
+oferty prywatne na OLX / Allegro Lokalnie / Vinted, za ile sprzeda się w 2 tygodnie". AI musi podać liczby ze źródeł
+(nazwy stron są w alercie 📚), a skaner liczy cenę sprzedaży sam i zawsze bierze **najostrożniejszą** z:
+40. percentyl ofert prywatnych × 0,92 · „szybka sprzedaż" · najtańszy sklep × 0,95. Niepewna odpowiedź (pewność < 50%) = brak wyceny.
 
-1. Komputer, który może chodzić stale (PC, stary laptop, Raspberry Pi). Na Windows zainstaluj **Git for Windows** (daje `bash`).
-2. W repo: **Settings → Actions → Runners → New self-hosted runner** → wybierz system i wykonaj po kolei pokazane polecenia
-   (pobranie, `config` z tokenem). Na Windows przy pytaniu *run as service* odpowiedz **Y** – runner wstanie sam po restarcie.
-   Na Linux/Raspberry Pi po `config.sh` uruchom `sudo ./svc.sh install && sudo ./svc.sh start`.
-3. W repo: **Settings → Secrets and variables → Actions → Variables → New repository variable**: `RUNNER` = `self-hosted`.
-4. **Actions → Skan okazji → Run workflow → tryb: diagnoza** – w logu przy „Wycena" powinny być liczby ogłoszeń zamiast „BŁĄD".
-
-Runner rejestruje się osobno dla każdego repo (dwa repo = dwa runnery, mogą być na tym samym komputerze w osobnych folderach).
-Gdy komputer jest wyłączony, skany czekają w kolejce. Żeby wrócić na serwery GitHuba (bez wyceny), usuń zmienną `RUNNER`.
-Workflow uruchamia się tylko z harmonogramu i ręcznie (nie z pull requestów), więc obcy kod nie trafi na Twój komputer.
+**Klucz (darmowy, 2 min):** wejdź na **aistudio.google.com** → zaloguj się kontem Google → **Get API key → Create API key** →
+skopiuj. W repo: **Settings → Secrets and variables → Actions → New repository secret** `GEMINI_API_KEY`.
+Ten sam klucz możesz wpisać w obu repo. Darmowy limit wystarcza: skaner robi maks. 120 zapytań dziennie na repo, pamięta wyceny 48 h,
+pyta tylko o produkty z rabatem, a gdy jeden model ma wyczerpany limit, przechodzi na następny (flash → flash-lite).
+Bez klucza skaner działa jak wcześniej: alert 🎯 *Do sprawdzenia* z progiem opłacalności.
 
 ## Jak szuka (elektronika)
 1. **Źródła okazji** (`feeds`): Pepper – wszystkie nowe i gorące okazje + grupa Elektronika co 5 min (błędy cenowe po słowach-kluczach); mydealz (DE, doliczane ~30 zł dostawy). Opcjonalnie sklepy Shopify/Woo w `shops.json`.
@@ -36,6 +34,7 @@ Workflow uruchamia się tylko z harmonogramu i ręcznie (nie z pull requestów),
    które muszą wystąpić w tytule (`must`, spacje i myślniki nie mają znaczenia: „WH-CH720N" = „whch720n"), i słowa wykluczające (`exclude`),
    żeby np. „Band 9" ≠ „Band 9 Pro", „DualSense" ≠ „DualSense Edge". Wygrywa najbardziej szczegółowy model.
    Odrzucane z góry: akcesoria (etui, kable, ładowarki, nakładki, paski…), sprzęt odnawiany/powystawowy/używany.
+   **Spoza katalogu** (z kluczem Gemini): okazję znanej marki w przedziale cen rozpoznaje AI (model, zapytanie, słowa wymagane i wykluczające wariant) i dalej idzie tak samo.
    **Dlaczego katalog, a nie „wszystko z elektroniki"?** Bo tylko dla konkretnego modelu da się rzetelnie policzyć cenę odsprzedaży – inaczej byłby spam.
 3. **Wycena odsprzedaży** – OLX + Vinted: tylko ogłoszenia tego samego modelu, bez „uszkodzony", „na części", „lewa słuchawka", „samo etui", „kupię"…
    Najpierw **nowe** (≥3), inaczej wszystkie ×0,8. Cena sprzedaży = 40. percentyl ×0,92.
@@ -50,7 +49,7 @@ Dopisz do `catalog` np. `{"name": "Marshall Minor IV", "must": ["marshall", "min
 ## Alert
 Nazwa, sklep i źródło (🌡 temperatura z Pepper), 💰 cena + dostawa i kod rabatowy, 🏷 cena katalogowa i realny rabat,
 📈 za ile realnie sprzedasz (ile ofert, nowe czy mieszane) → zysk i ROI, 📉 historia ceny, przyciski: okazja, OLX, Vinted, 👍/👎.
-🧪 *Okazja bez wyceny* = za mało ofert na OLX/Vinted, ale rabat ≥50% – sprawdź ręcznie.
+🎯 *Do sprawdzenia* = brak wyceny (ani OLX/Vinted, ani AI): alert podaje **próg opłacalności** (kupuj, jeśli najtańsze nowe są ≥ X zł) i przyciski OLX/Vinted z filtrem *nowe, od najtańszych*; wysyłany, gdy rabat ≥50% – sprawdź ręcznie.
 
 Zaraz po pierwszym skanie przychodzi pierwszy raport, potem codziennie rano raport dzienny, a w dowolnej chwili możesz napisać w czacie **/raport** (odpowiedź w ciągu ~5 min). Raport: ile wpisów, ile rozpoznanych, co odpadło i dlaczego, czy działają źródła i wycena, trafność wg 👍/👎.
 

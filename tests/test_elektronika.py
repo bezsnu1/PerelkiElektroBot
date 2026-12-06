@@ -55,6 +55,28 @@ class TestRun(unittest.TestCase):
         self.assertEqual(res["funnel"]["rozpoznane"], 2)
         self.assertEqual(res["funnel"]["zysk_za_maly"], 1)
 
+    def test_ai_identifies_model_outside_catalog(self):
+        import json
+        from unittest import mock
+        import ai
+        def post(url, **kw):
+            prompt = kw["json"]["contents"][0]["parts"][0]["text"]
+            if "Tytuł okazji" in prompt:
+                obj = {"resellable": True, "name": "Beats Solo 4", "query": "beats solo 4", "must": ["beats", "solo 4"],
+                       "exclude": ["pro"]}
+            else:
+                obj = {"private_new_prices_pln": [420, 430, 440, 450], "shop_min_pln": 449, "quick_sale_pln": 410,
+                       "confidence": 0.7}
+            return Resp({"candidates": [{"content": {"parts": [{"text": json.dumps(obj)}]}}]})
+        h = Harness("config.json", [
+            ("pepper.pl/rss/nowe", lambda p: Resp(None, 200, rss([("Słuchawki Beats Solo 4 za 199 zł", "https://p/b4", None, "")]))),
+            ("olx.pl/api", lambda p: Resp(None, 403, "x")), ("vinted.pl", lambda p: Resp(None, 404, "x"))])
+        with mock.patch.object(ai.requests, "post", post), mock.patch.object(ai.time, "sleep", lambda s: None):
+            res = h.run(env={"GEMINI_API_KEY": "k"})
+        self.assertEqual(res["funnel"].get("rozpoznane_przez_ai"), 1)
+        self.assertEqual(len(h.sent), 1)
+        self.assertIn("Beats Solo 4", h.sent[0]["text"])
+
 
 if __name__ == "__main__":
     unittest.main()

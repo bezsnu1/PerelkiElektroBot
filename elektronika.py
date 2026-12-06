@@ -58,3 +58,22 @@ def enrich(product, deal, cfg, state, rates):
 
 def status_lines(state, cfg):
     return [f"Modeli w katalogu: {len(cfg.get('catalog', []))}"]
+
+
+def ai_candidate(deal, cfg):
+    """Czy warto zapytać AI o model spoza katalogu: znana marka, cena w przedziale, nie akcesorium."""
+    ec = cfg.get("elektronika", {})
+    title = fold(deal["title"])
+    price = deal.get("price_pln")
+    if not price or not (cfg["min_price_pln"] <= price <= cfg["max_price_pln"]):
+        return False
+    bad = core.word_re(ec.get("exclude_deal", []))
+    brands = core.word_re(ec.get("brands", []) + ec.get("ai_extra_brands", []))
+    return bool(brands and brands.search(title) and not (bad and bad.search(title)))
+
+
+def product_from_ai(found, cfg):
+    must = [m for m in found.get("must", []) if core.compact(m)]
+    if not must:
+        return None
+    return _product({"name": found["name"], "must": must, "query": found["query"], "exclude": found.get("exclude", [])}, cfg)
