@@ -33,7 +33,7 @@
     "min_profit_pln": 40,
     "min_roi": 0.25,
     "loud_profit_pln": 100,
-    "nocomp_min_discount": 0.5
+    "nocomp_min_discount": 0.6
   },
   "comps": {
     "max_lookups_per_run": 30,
