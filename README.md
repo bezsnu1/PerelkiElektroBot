@@ -15,9 +15,23 @@ Skaner okazji na małą elektronikę (słuchawki, głośniki, pady, opaski, mysz
 4. **Run workflow → tryb: test_telegram** – powinna przyjść wiadomość testowa.
 5. **Run workflow → tryb: skan** (albo poczekaj na harmonogram). Od teraz działa samo.
 
+## Wycena z OLX/Vinted – skan z Twojego komputera (zalecane)
+OLX i Vinted blokują serwery GitHuba (adresy centrów danych), więc na `ubuntu-latest` alerty przychodzą jako 🧪 *bez wyceny*.
+Z domowego łącza działają normalnie. GitHub pozwala uruchamiać workflow na własnym komputerze (*self-hosted runner*, za darmo):
+
+1. Komputer, który może chodzić stale (PC, stary laptop, Raspberry Pi). Na Windows zainstaluj **Git for Windows** (daje `bash`).
+2. W repo: **Settings → Actions → Runners → New self-hosted runner** → wybierz system i wykonaj po kolei pokazane polecenia
+   (pobranie, `config` z tokenem). Na Windows przy pytaniu *run as service* odpowiedz **Y** – runner wstanie sam po restarcie.
+   Na Linux/Raspberry Pi po `config.sh` uruchom `sudo ./svc.sh install && sudo ./svc.sh start`.
+3. W repo: **Settings → Secrets and variables → Actions → Variables → New repository variable**: `RUNNER` = `self-hosted`.
+4. **Actions → Skan okazji → Run workflow → tryb: diagnoza** – w logu przy „Wycena" powinny być liczby ogłoszeń zamiast „BŁĄD".
+
+Runner rejestruje się osobno dla każdego repo (dwa repo = dwa runnery, mogą być na tym samym komputerze w osobnych folderach).
+Gdy komputer jest wyłączony, skany czekają w kolejce. Żeby wrócić na serwery GitHuba (bez wyceny), usuń zmienną `RUNNER`.
+Workflow uruchamia się tylko z harmonogramu i ręcznie (nie z pull requestów), więc obcy kod nie trafi na Twój komputer.
+
 ## Jak szuka (elektronika)
-1. **Źródła okazji** (`feeds`): Pepper – wszystkie nowe okazje co 5 min + błędy cenowe; co 15 min wyszukiwania Pepper (JBL, Sony, DualSense,
-   Logitech, Xiaomi, Soundcore, Razer, Galaxy Buds); mydealz (DE, doliczane ~30 zł dostawy). Opcjonalnie sklepy Shopify/Woo w `shops.json`.
+1. **Źródła okazji** (`feeds`): Pepper – wszystkie nowe i gorące okazje + grupa Elektronika co 5 min (błędy cenowe po słowach-kluczach); mydealz (DE, doliczane ~30 zł dostawy). Opcjonalnie sklepy Shopify/Woo w `shops.json`.
 2. **Rozpoznanie modelu z katalogu** (`catalog` w `config.json`, ~60 płynnych modeli w przedziale do ~200 zł). Każdy model ma fragmenty,
    które muszą wystąpić w tytule (`must`, spacje i myślniki nie mają znaczenia: „WH-CH720N" = „whch720n"), i słowa wykluczające (`exclude`),
    żeby np. „Band 9" ≠ „Band 9 Pro", „DualSense" ≠ „DualSense Edge". Wygrywa najbardziej szczegółowy model.
