@@ -34,6 +34,13 @@ class TestMatch(unittest.TestCase):
         self.assertIsNone(self.m("Apple AirTag 4 szt."))
         self.assertIsNone(self.m("Samsung telewizor 55 cali"))
 
+    def test_general_info(self):
+        d = dict(deal("Słuchawki Bose QuietComfort 45 za 199 zł"), pct=55)
+        self.assertTrue(elektronika.is_general(d, self.cfg))
+        self.assertFalse(elektronika.is_general(dict(deal("Etui do Bose QC45"), pct=55), self.cfg))
+        self.assertFalse(elektronika.is_general(dict(deal("Bose QC45"), pct=10, temp=50), self.cfg))
+        self.assertFalse(elektronika.is_general(dict(deal("Krzesło biurowe"), pct=70), self.cfg))
+
 
 class TestRun(unittest.TestCase):
     def test_alert_and_threshold(self):

@@ -39,11 +39,21 @@ def match(deal, cfg):
 
 
 def is_general(deal, cfg):
-    """Błąd cenowy na sprzęt marki z katalogu, choć model nie jest w katalogu."""
-    if not deal["is_err"]:
+    """Markowa elektronika spoza katalogu z dużym rabatem albo gorąca na Pepper – krótkie info do sprawdzenia."""
+    ec = cfg.get("elektronika", {})
+    title = fold(deal["title"])
+    brands = core.word_re(ec.get("brands", []) + ec.get("ai_extra_brands", []))
+    if not (brands and brands.search(title)):
         return False
-    brands = core.word_re(cfg.get("elektronika", {}).get("brands", []))
-    return bool(brands and brands.search(fold(deal["title"])))
+    bad = core.word_re(ec.get("exclude_deal", []))
+    if bad and bad.search(title):
+        return False
+    if deal["is_err"]:
+        return True
+    price = deal.get("price_pln")
+    if price is not None and not (cfg["min_price_pln"] <= price <= cfg["max_price_pln"]):
+        return False
+    return (deal["pct"] or 0) >= ec.get("general_min_pct", 40) or (deal["temp"] or 0) >= ec.get("general_min_temp", 250)
 
 
 def enrich(product, deal, cfg, state, rates):
